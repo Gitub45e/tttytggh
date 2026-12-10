@@ -4,24 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beyblade Burst Vault</title>
-  </head><head><body> <script src="spinners.js" defer></script>
-    <!-- Navigation -->
-     <nav class="navbar">
-      <u1>
-        <li><a href="Makers.html">Makers</a></li>
-        <li><a href="Spinners.html">Spinners</a></li>
-        <li><a href ="Info.html">Info</a></li>
-        <li><a href="Contact.html">Contact</a></li>
-        <li><a href="Active today.html">Active Today</a></li>
-        </u1>
-    </nav>
+  <script src="spinners.js" defer></script>
   <style>
     :root {
       --bg-color: #15ff00;
       --card-bg: #161b22;
       --accent: #002fff;
       --text: #ff0101;
-      --text-dim: #000a07;
+      --text-dim: #d0d7de;
     }
 
     * {
@@ -35,6 +25,51 @@
       background-color: var(--bg-color);
       color: var(--text);
       padding: 16px;
+    }
+
+    nav.navbar {
+      background-color: #161b22;
+      padding: 12px 0;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav.navbar ul {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav.navbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav.navbar a:hover {
+      color: white;
+    }
+
+    nav.navbar a::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    nav.navbar a:hover::after {
+      transform: scaleX(1);
     }
 
     header {
@@ -277,9 +312,36 @@
     .type-defense { color: #4d96ff; }
     .type-stamina { color: #6bcb77; }
     .type-balance { color: #ffd93d; }
+
+    .details-panel {
+      width: 100%;
+      color: #d0d7de;
+      background: rgba(13, 17, 23, 0.55);
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .details-panel p {
+      color: #d0d7de;
+    }
+
+    .details-panel strong,
+    .card label {
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
+  <nav class="navbar">
+    <ul>
+      <li><a href="Makers.html">Makers</a></li>
+      <li><a href="Spinners.html">Spinners</a></li>
+      <li><a href="Info.html">Info</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li><a href="Active today.html">Active Today</a></li>
+    </ul>
+  </nav>
 
   <header>
     <h1>Beyblade Burst Collection</h1>
@@ -344,7 +406,7 @@
 
     const beyblades = [];
     beyblades.push(
-        { name: "Drain Fafnir", type: "Stamina", owner: "Free De La Hoya", image: "/fafnir.png", description: "Left-spin stamina-type known for draining spin.", series: "Burst", releaseYear: 2016, parts: { layer: "Fafnir", disc: "Drain Disc", driver: "Defense Driver" } },
+        { name: "Drain Fafnir", type: "Stamina", owner: "Free De La Hoya", image: "fafnir.png", description: "Left-spin stamina-type known for draining spin.", series: "Burst", releaseYear: 2016, parts: { layer: "Fafnir", disc: "Drain Disc", driver: "Defense Driver" } },
         { name: "Guardian Garuda", type: "Defense", owner: "Arin Hanbin", image: "GG2.png", description: "Defense-focused Bey with sturdy stamina and counter-attack potential.", series: "Burst", releaseYear: 2020, parts: { layer: "Garuda", disc: "Guardian Disc", driver: "Defense Driver" } },
         { name: "Raging Roktavor", type: "Balance", owner: "Aiger Akabane", image: "RRR2.png", description: "A balanced finisher that can shift between offense and control.", series: "Burst", releaseYear: 2022, parts: { layer: "Roktavor", disc: "Raging Disc", driver: "Balance Driver" } },
         { name: "Sonic Soaring", type: "Stamina", owner: "Lui Shirosagi", image: "SS3.png", description: "A stamina setup focused on long sustained rotation and stable energy.", series: "Burst", releaseYear: 2019, parts: { layer: "Soaring", disc: "Sonic Disc", driver: "Stamina Driver" } },
@@ -557,7 +619,8 @@
     renderBeyblades(getSortedList(beyblades));
   </script>
   <!-- Footer -->
-   <footer>
+  <footer>
     <p>&copy; 2026 Beyblade Burst Vault. All rights reserved.</p>
+  </footer>
 </body>
-</html> 
+</html>
